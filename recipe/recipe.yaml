@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.7.0"
+  version: "0.8.1"
 
 package:
   name: mmg_toolbox
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/m/mmg_toolbox/mmg_toolbox-${{ version }}.tar.gz
-  sha256: e3f15867ef60cdd7f499a1319648fa9985ef8886be552629e90df0edee51d119
+  sha256: 85be5c15fb6e229b58b7b1547acb8a9defb3d97cf80f47cf302bca083108af9d
 
 build:
   number: 0
@@ -17,7 +17,6 @@ build:
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
-      - dataviewer = mmg_toolbox.tkguis:cli_run
       - create_notebooks = mmg_toolbox.scripts.experiment_startup:cli_create_notebooks
 
 requirements:
@@ -37,6 +36,8 @@ requirements:
     - scipy
     - lmfit
     - stomp.py
+    - ipykernel
+    - nexus2srs
 
 tests:
   - python:
